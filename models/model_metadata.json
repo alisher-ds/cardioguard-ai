@@ -1,0 +1,111 @@
+{
+    "model_name": "LightGBM Classifier (Optimized Champion)",
+    "best_params": {
+        "subsample": 0.9,
+        "num_leaves": 31,
+        "n_estimators": 150,
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "colsample_bytree": 0.85
+    },
+    "metrics": {
+        "accuracy": 0.7459140362004196,
+        "precision": 0.757490800770983,
+        "recall": 0.7799025798304168,
+        "f1_score": 0.7685333333333333,
+        "roc_auc": 0.828846335849399
+    },
+    "feature_cols": [
+        "age_years",
+        "gender",
+        "height",
+        "weight",
+        "ap_hi",
+        "ap_lo",
+        "map",
+        "pulse_pressure",
+        "bmi",
+        "cholesterol",
+        "gluc",
+        "smoke",
+        "alco",
+        "active",
+        "lifestyle_risk_score"
+    ],
+    "train_samples": 47824,
+    "test_samples": 20497,
+    "benchmark_table": [
+        {
+            "Model": "Logistic Regression",
+            "CV_Accuracy_Mean": 0.7457343085883792,
+            "CV_Accuracy_Std": 0.003077992017072413,
+            "CV_F1_Mean": 0.7680924239282368,
+            "CV_ROC_AUC_Mean": 0.8263580945635518,
+            "Test_Accuracy": 0.7493291701224569,
+            "Test_Precision": 0.7593303104290199,
+            "Test_Recall": 0.7854952191953816,
+            "Test_F1": 0.7721911855990068,
+            "Test_ROC_AUC": 0.8315903025951816
+        },
+        {
+            "Model": "Decision Tree",
+            "CV_Accuracy_Mean": 0.729508122352007,
+            "CV_Accuracy_Std": 0.002815186270837089,
+            "CV_F1_Mean": 0.7533611285674701,
+            "CV_ROC_AUC_Mean": 0.805563814316212,
+            "Test_Accuracy": 0.736790749865834,
+            "Test_Precision": 0.7555455770094297,
+            "Test_Recall": 0.7588850802814361,
+            "Test_F1": 0.7572116466405653,
+            "Test_ROC_AUC": 0.8125051219517665
+        },
+        {
+            "Model": "Random Forest",
+            "CV_Accuracy_Mean": 0.7406741148797449,
+            "CV_Accuracy_Std": 0.0018659816391801726,
+            "CV_F1_Mean": 0.764602883033598,
+            "CV_ROC_AUC_Mean": 0.8207709173442298,
+            "Test_Accuracy": 0.7487925062204225,
+            "Test_Precision": 0.758197790728016,
+            "Test_Recall": 0.7863070539419087,
+            "Test_F1": 0.7719966346366736,
+            "Test_ROC_AUC": 0.8272775593018737
+        },
+        {
+            "Model": "XGBoost",
+            "CV_Accuracy_Mean": 0.7437060435073765,
+            "CV_Accuracy_Std": 0.0028889660169530347,
+            "CV_F1_Mean": 0.7662815124960649,
+            "CV_ROC_AUC_Mean": 0.8238340657560916,
+            "Test_Accuracy": 0.7470849392594038,
+            "Test_Precision": 0.7594513803411289,
+            "Test_Recall": 0.7791809489446149,
+            "Test_F1": 0.7691896705253785,
+            "Test_ROC_AUC": 0.8294193666337502
+        },
+        {
+            "Model": "LightGBM",
+            "CV_Accuracy_Mean": 0.7434551243413016,
+            "CV_Accuracy_Std": 0.0034177081245650442,
+            "CV_F1_Mean": 0.7661553852214015,
+            "CV_ROC_AUC_Mean": 0.8227509169118689,
+            "Test_Accuracy": 0.7474752402790652,
+            "Test_Precision": 0.7588018917498687,
+            "Test_Recall": 0.781526249323471,
+            "Test_F1": 0.7699964450764308,
+            "Test_ROC_AUC": 0.8286042394606838
+        },
+        {
+            "Model": "Voting Ensemble (Soft)",
+            "CV_Accuracy_Mean": 0.7441033536853985,
+            "CV_Accuracy_Std": 0.0020957159595176955,
+            "CV_F1_Mean": 0.7670555109089263,
+            "CV_ROC_AUC_Mean": 0.8236470669306616,
+            "Test_Accuracy": 0.7474264526516076,
+            "Test_Precision": 0.7585543012164172,
+            "Test_Recall": 0.781887064766372,
+            "Test_F1": 0.7700439745924577,
+            "Test_ROC_AUC": 0.829342989047501
+        }
+    ]
+}

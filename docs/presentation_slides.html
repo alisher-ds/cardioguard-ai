@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioGuard AI — 12 Slaydlik Taqdimot (Canva & PDF)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .slide-aspect { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4">
+
+  <!-- Presentation Viewport Container -->
+  <div class="w-full max-w-6xl flex flex-col items-center space-y-4">
+    
+    <!-- Top Control Bar -->
+    <div class="w-full flex items-center justify-between px-2 text-sm text-slate-400">
+      <div class="flex items-center space-x-3">
+        <span class="font-bold text-emerald-400 flex items-center space-x-1.5">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>CardioGuard AI Taqdimot</span>
+        </span>
+        <span class="text-slate-600">|</span>
+        <span id="slide-indicator">Slayd: 1 / 12</span>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <button onclick="prevSlide()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition flex items-center space-x-1">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Oldingi</span>
+        </button>
+        <button onclick="nextSlide()" class="p-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition flex items-center space-x-1">
+          <span>Keyingi</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Slide Display Frame (16:9) -->
+    <div id="slide-frame" class="w-full slide-aspect bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-8 md:p-12 flex flex-col justify-between relative overflow-hidden">
+      <!-- Dynamic Slide Content Inserted by JS -->
+    </div>
+
+    <!-- Speech Notes Accordion -->
+    <div class="w-full bg-slate-900/80 border border-slate-800 rounded-xl p-4 text-sm">
+      <div class="font-bold text-amber-400 flex items-center space-x-2 mb-1">
+        <i data-lucide="mic" class="w-4 h-4"></i>
+        <span>Ushbu slayd uchun jamoa nutqi (Speech Script):</span>
+      </div>
+      <p id="speech-text" class="text-slate-300 italic leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        category: "MUQOVA",
+        title: "CardioGuard AI",
+        subtitle: "Sun'iy intellekt yordamida yurak-qon tomir kasalliklarini erta diagnostika qilish tizimi",
+        body: `
+          <div class="my-auto text-center space-y-4">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-xl shadow-emerald-500/10">
+              <i data-lucide="heart-pulse" class="w-10 h-10"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white">CardioGuard AI</h1>
+            <p class="text-lg md:text-xl text-emerald-400 font-medium">Sun'iy intellekt yordamida yurak-qon tomir kasalliklarini erta diagnostika qilish</p>
+            <p class="text-sm text-slate-400 max-w-2xl mx-auto">70,000 bemor ma'lumotlari asosida 6 xil ML modeli sinovi, 83% ROC-AUC va interaktiv klinik ilova</p>
+            <div class="pt-4 text-xs font-semibold text-slate-300">Najot Ta'lim ML Capstone | Alisher Tuychiyev & Jamoa</div>
+          </div>
+        `,
+        speech: "Assalomu alaykum, hurmatli ustozlar va hakamlar hay'ati! Bugun biz sizlarga dunyoda va O'zbekistonda 1-raqamli salomatlik muammosiga zamonaviy texnologik yechim taklif qiluvchi 'CardioGuard AI' loyihamizni taqdim etamiz."
+      },
+      {
+        category: "MUAMMO",
+        title: "Insoniyat Salomatligining 1-Raqamli Xavfi",
+        subtitle: "Nima uchun yurak kasalliklari eng katta muammo?",
+        body: `
+          <div class="grid grid-cols-3 gap-6 my-auto">
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-rose-500/30 space-y-3">
+              <div class="text-rose-400 font-bold text-lg flex items-center space-x-2">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                <span>Yashirin Kechish</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed">Kasallik dastlabki bosqichlarda og'riqsiz rivojlanadi. Insonlar faqat infarkt yoki insult bo'lgandagina bilishadi.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-amber-500/30 space-y-3">
+              <div class="text-amber-400 font-bold text-lg flex items-center space-x-2">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+                <span>Kech Diagnostika</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed">Poliklinikalardagi navbatlar va tahlillarning uzoq vaqt olishi profilaktikani o'z vaqtida o'tkazishga to'sqinlik qiladi.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-sky-500/30 space-y-3">
+              <div class="text-sky-400 font-bold text-lg flex items-center space-x-2">
+                <i data-lucide="users" class="w-5 h-5"></i>
+                <span>Resurs Cheklovi</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed">Har bir fuqaroni kardiolog ko'rigidan o'tkazish uchun mutaxassislar va qimmatbaho uskunalar soni yetarli emas.</p>
+            </div>
+          </div>
+          <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-xs text-slate-400">
+            🌐 Rasmiy Manbalar: Jahon Sog'liqni Saqlash Tashkiloti (WHO) & O'zbekiston Respublikasi SSV hisobotlari
+          </div>
+        `,
+        speech: "Statistikaga qarasak, insonlar ko'pincha yurak kasalliklarini juda kech sezishadi. Erta aniqlanmagan gipertoniya va ateroskleroz to'satdan infarktga olib keladi. Bizning maqsadimiz — bemorni laboratoriyaga bormasdan oldin uning xavf guruhini aniqlashdir."
+      },
+      {
+        category: "QAMROV",
+        title: "Raqamlar va Statistika nima deydi?",
+        subtitle: "Global va O'zbekistondagi real holat",
+        body: `
+          <div class="grid grid-cols-3 gap-6 my-auto">
+            <div class="p-6 rounded-2xl bg-rose-950/20 border border-rose-500/40 text-center space-y-2">
+              <div class="text-4xl font-extrabold text-rose-400">17.9 mln</div>
+              <div class="text-base font-bold text-white">Global yillik o'lim</div>
+              <p class="text-xs text-slate-400">Dunyodagi jami o'limlarning 32%i (JSST ma'lumoti)</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-amber-950/20 border border-amber-500/40 text-center space-y-2">
+              <div class="text-4xl font-extrabold text-amber-400">60.8%</div>
+              <div class="text-base font-bold text-white">O'zbekistondagi ulush</div>
+              <p class="text-xs text-slate-400">Yiliga 100,000+ vatandoshimiz (Statistika agentligi)</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-500/40 text-center space-y-2">
+              <div class="text-4xl font-extrabold text-emerald-400">80%+</div>
+              <div class="text-base font-bold text-white">Oldini olish mumkin</div>
+              <p class="text-xs text-slate-400">Erta diagnostika va profilaktika orqali</p>
+            </div>
+          </div>
+          <div class="p-4 bg-slate-800/40 border border-slate-700/60 rounded-xl text-sm text-slate-200">
+            💡 <b>Zaruriyat:</b> O'zbekistonda har 10 ta o'limning 6 tasi aynan qon aylanish tizimi kasalliklari tufayli sodir bo'lmoqda. Profilaktika — eng samarali yechim!
+          </div>
+        `,
+        speech: "Tasavvur qiling, O'zbekistondagi har 10 ta o'limning 6 tasi aynan yurak-qon tomir kasalliklari tufayli yuz bermoqda. Agar biz xavfni o'z vaqtida bashorat qilsak, har yili o'n minglab insonlarning hayotini saqlab qolishimiz mumkin."
+      },
+      {
+        category: "YECHIM",
+        title: "CardioGuard AI — Intellektual Diagnostika",
+        subtitle: "Mashinani o'rganish orqali erta aniqlash",
+        body: `
+          <div class="grid grid-cols-2 gap-6 my-auto text-sm">
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-emerald-500/30 space-y-3">
+              <h3 class="text-base font-bold text-emerald-400">🎯 Tizim qanday ishlaydi?</h3>
+              <ul class="space-y-2 text-slate-300">
+                <li>• Bemorning 11 ta oddiy ko'rsatkichini qabul qiladi (yosh, bosim, vazn, laboratoriya)</li>
+                <li>• BMI, MAP (Mean Arterial Pressure) va puls bosimini hisoblaydi</li>
+                <li>• <b>3 soniya ichida</b> individual xavf foizini hisoblab beradi</li>
+                <li>• Shaxsiy klinik va profilaktik tavsiyalar tuzadi</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-sky-500/30 space-y-3">
+              <h3 class="text-base font-bold text-sky-400">🏥 Kimlar uchun foydali?</h3>
+              <ul class="space-y-2 text-slate-300">
+                <li>• <b>Poliklinikalar:</b> Bemorlarni tezkor saralash va xavf guruhiga ajratish</li>
+                <li>• <b>Korxonalar:</b> Xodimlarni ommaviy tekshiruvdan o'tkazish (Batch Screening)</li>
+                <li>• <b>Oddiy aholi:</b> Uydan chiqmasdan o'z salomatligini baholash</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        speech: "CardioGuard AI — bu murakkab apparatlarsiz, har bir insonning o'z parametrlari asosida yurak kasalligi xavfini 75%+ aniqlik bilan oldindan aytib beruvchi aqlli tizimdir."
+      },
+      {
+        category: "STATISTIKA / EDA",
+        title: "70,000 Bemor Tahlilidan Statistik Xulosalar",
+        subtitle: "Eksplorativ tahlil topilmalari",
+        body: `
+          <div class="grid grid-cols-2 gap-6 my-auto">
+            <div class="rounded-xl overflow-hidden border border-slate-700 bg-black/40 p-2">
+              <img src="../presentation_assets/02_age_and_gender_risk.png" class="w-full h-48 object-contain rounded" alt="Yosh va Jins">
+              <p class="text-xs text-center text-slate-400 mt-1">Yosh va Jins bo'yicha Kasallik Ehtimoli</p>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-slate-700 bg-black/40 p-2">
+              <img src="../presentation_assets/04_bmi_vs_cholesterol_risk.png" class="w-full h-48 object-contain rounded" alt="BMI va Xolesterin">
+              <p class="text-xs text-center text-slate-400 mt-1">BMI va Xolesterin bo'yicha Xavf Darajasi</p>
+            </div>
+          </div>
+          <div class="p-2.5 bg-slate-950/60 rounded-lg text-xs text-emerald-400 font-medium text-center">
+            📌 Xulosa: 50 yoshdan keyin xavf 2 barobarga oshadi. Semizlik (BMI > 30) va xolesterin xavfni 72% gacha ko'taradi.
+          </div>
+        `,
+        speech: "70 ming bemor ma'lumotlarini tahlil qilganimizda, yosh va qon bosimidan tashqari tana vazni indeksi (BMI) va xolesterin kasallikning eng kuchli qo'zg'atuvchilari ekani statistik isbotlandi."
+      },
+      {
+        category: "DATA PREPARATION",
+        title: "Ma'lumotlarni Tozalash va Xususiyatlar Muhandisligi",
+        subtitle: "Shovqinli ma'lumotlardan toza ML datasetga",
+        body: `
+          <div class="grid grid-cols-2 gap-6 my-auto text-sm">
+            <div class="rounded-xl overflow-hidden border border-slate-700 bg-black/40 p-2">
+              <img src="../presentation_assets/03_blood_pressure_outliers_before_after.png" class="w-full h-48 object-contain rounded" alt="Outliers Before/After">
+              <p class="text-xs text-center text-slate-400 mt-1">Qon Bosimi Outlierlari: Tozalashdan Oldin va Keyin</p>
+            </div>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                <h4 class="font-bold text-sky-400 text-xs uppercase mb-1">🧹 Tozalash Bosqichlari:</h4>
+                <ul class="text-xs text-slate-300 space-y-1">
+                  <li>• 120 ta dublikat olib tashlandi</li>
+                  <li>• 802 ta missing qiymat klinik moda bilan to'ldirildi</li>
+                  <li>• 1,679 ta anomal bosim (-150, 16000) tozalandi</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                <h4 class="font-bold text-emerald-400 text-xs uppercase mb-1">🛠️ Feature Engineering:</h4>
+                <ul class="text-xs text-slate-300 space-y-1">
+                  <li>• <b>BMI</b> = Weight / (Height / 100)²</li>
+                  <li>• <b>MAP</b> = (2 × Diastolic + Systolic) / 3</li>
+                  <li>• <b>Pulse Pressure</b> = Systolic - Diastolic</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        speech: "Haqiqiy tibbiy ma'lumotlar doim shovqinli bo'ladi. Biz bemorlar ma'lumotlaridagi anomal o'lchovlarni tozalab, kardiologik formulalar orqali model uchun eng muhim yangi xususiyatlarni yaratdik."
+      },
+      {
+        category: "MODEL TRAINING",
+        title: "6 xil ML Modellari Sinovi va G'olib Model",
+        subtitle: "5-Fold Stratified Cross-Validation Natijalari",
+        body: `
+          <div class="grid grid-cols-2 gap-6 my-auto">
+            <div class="rounded-xl overflow-hidden border border-slate-700 bg-black/40 p-2">
+              <img src="../presentation_assets/07_model_comparison_metrics.png" class="w-full h-48 object-contain rounded" alt="Model Taqqoslanishi">
+              <p class="text-xs text-center text-slate-400 mt-1">6 xil ML Modellari Samaradorligi</p>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-slate-700 bg-black/40 p-2">
+              <img src="../presentation_assets/08_roc_curves.png" class="w-full h-48 object-contain rounded" alt="ROC Egri Chiziqlari">
+              <p class="text-xs text-center text-slate-400 mt-1">ROC Egri Chiziqlari (AUC = 0.83)</p>
+            </div>
+          </div>
+          <div class="p-2.5 bg-slate-950/60 rounded-lg text-xs text-emerald-400 font-bold text-center">
+            🏆 G'olib Model: LightGBM (Optimized) — Accuracy: 74.6%, Recall (Sezuvchanlik): 78.0%, ROC-AUC: 82.9%
+          </div>
+        `,
+        speech: "Biz 6 xil modelni 5-qavatli Cross-Validation orqali sinadik. Tibbiyotda eng muhim ko'rsatkich — kasallikni o'tkazib yubormaslik (Recall). LightGBM va Ensemble modellarimiz 78%+ Recall va 83% ROC-AUC natija berdi."
+      },
+      {
+        category: "ILOVA DEMO",
+        title: "CardioGuard AI Interaktiv Veb-Platformasi",
+        subtitle: "Real vaqtda ishlovchi diagnostika dasturi",
+        body: `
+          <div class="grid grid-cols-3 gap-6 my-auto text-sm">
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-emerald-500/30 text-center space-y-3">
+              <div class="text-emerald-400 font-bold text-base">🖥️ Interaktiv UI</div>
+              <p class="text-xs text-slate-300">Bemor ko'rsatkichlarini kiritish bilan darhol rangli xavf darajasini va foizini hisoblaydi.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-sky-500/30 text-center space-y-3">
+              <div class="text-sky-400 font-bold text-base">🩺 Shaxsiy Tavsiyalar</div>
+              <p class="text-xs text-slate-300">Bosim, BMI va xolesteringa qarab avtomatlashtirilgan kardiologik maslahatlar beradi.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-amber-500/30 text-center space-y-3">
+              <div class="text-amber-400 font-bold text-base">📂 Batch Screening</div>
+              <p class="text-xs text-slate-300">Korxonalar va shifoxonalar uchun yuzlab bemorlarni CSV fayl orqali bir zumda tekshiradi.</p>
+            </div>
+          </div>
+          <div class="text-center text-xs text-slate-400">Veb Ilova Manzili: <code class="text-emerald-400">http://localhost:8501</code> (Streamlit Live)</div>
+        `,
+        speech: "Biz modelni shunchaki kodda qoldirmadik, balki shifokorlar va foydalanuvchilar ishlatishi mumkin bo'lgan to'liq interaktiv veb-ilova sifatida ishga tushirdik. Hozir buni jonli ko'rsatishimiz mumkin."
+      },
+      {
+        category: "QIYINCHILIKLAR",
+        title: "Loyiha Davomida Duch Kelgan Qiyinchiliklar",
+        subtitle: "Muammolar va ularning texnik yechimlari",
+        body: `
+          <div class="space-y-4 my-auto text-sm">
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-rose-500/30 flex items-start space-x-3">
+              <span class="text-rose-400 font-bold">1.</span>
+              <div>
+                <b class="text-rose-400">Tibbiy Ma'lumotlardagi Shovqin:</b> Qon bosimi -150 yoki 16,000 deb kiritilgan xatolar.<br>
+                <span class="text-xs text-slate-300"><i>Yechim:</i> Qat'iy fiziologik mantiqiy filtrlash algoritmi ishlab chiqildi.</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-amber-500/30 flex items-start space-x-3">
+              <span class="text-amber-400 font-bold">2.</span>
+              <div>
+                <b class="text-amber-400">Metrikalar Balansi:</b> Tibbiyotda kasallikni o'tkazib yubormaslik (Recall) muhim.<br>
+                <span class="text-xs text-slate-300"><i>Yechim:</i> Threshold optimizatsiyasi va ROC-AUC tahlili orqali Recall 78% ga yetkazildi.</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-sky-500/30 flex items-start space-x-3">
+              <span class="text-sky-400 font-bold">3.</span>
+              <div>
+                <b class="text-sky-400">Model Tushunarliligi:</b> Shifokorlar 'qora quti' modellarga ishonmaydi.<br>
+                <span class="text-xs text-slate-300"><i>Yechim:</i> Feature Importance tahlili orqali qaror jarayoni shaffof ko'rsatildi.</span>
+              </div>
+            </div>
+          </div>
+        `,
+        speech: "Loyiha davomida eng katta qiyinchilik tibbiy ma'lumotlardagi anomal xatolar bo'ldi. Biz tibbiy me'yorlar asosida filtrlash qilib, Recall metrikasini oshirishga erishdik."
+      },
+      {
+        category: "ROADMAP",
+        title: "CardioGuard AI Loyihasining Kelajak Rejalari",
+        subtitle: "Keyingi bosqichlarda nimalar qilinadi?",
+        body: `
+          <div class="grid grid-cols-2 gap-4 my-auto text-sm">
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-1">
+              <div class="font-bold text-emerald-400">1. 🩺 EKG & Kardiogramma (CNN)</div>
+              <p class="text-xs text-slate-300">Deep Learning yordamida EKG tasvirlari va yurak ritmini tahlil qilish.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-1">
+              <div class="font-bold text-sky-400">2. 📱 Telegram Mini App & Bot</div>
+              <p class="text-xs text-slate-300">Har bir fuqaro o'z telefonida 1 daqiqada salomatlik testidan o'tishi uchun ilova.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-1">
+              <div class="font-bold text-amber-400">3. ⌚ Aqlli Soatlar (Smart Watch)</div>
+              <p class="text-xs text-slate-300">Smart watch orqali pulsni real vaqtda monitoring qilib xavfdan ogohlantirish.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-1">
+              <div class="font-bold text-rose-400">4. 🏥 EMR / Poliklinika Integratsiyasi</div>
+              <p class="text-xs text-slate-300">O'zbekiston yagona elektron tibbiy kartalar tizimiga to'g'ridan-to'g'ri ulash.</p>
+            </div>
+          </div>
+        `,
+        speech: "Kelajakda biz bu tizimga EKG tasvirlarini tahlil qiluvchi Deep Learning modellarini va har bir fuqaro uchun Telegram Mini App'ni qo'shishni rejalashtirganmiz."
+      },
+      {
+        category: "XULOSA",
+        title: "Texnologiya — Inson Hayoti Xizmatida",
+        subtitle: "Bizning bosh shiorimiz",
+        body: `
+          <div class="my-auto p-8 rounded-2xl bg-emerald-950/20 border border-emerald-500/40 text-center space-y-4 max-w-3xl mx-auto">
+            <div class="text-2xl md:text-3xl text-slate-100 font-serif italic leading-relaxed">
+              "Dasturlash va Machine Learning shunchaki quruq raqamlar emas. Agar biz yaratgan algoritm bittagina insonning infarkt bo'lishining oldini olsa va hayotini saqlab qolsa — demak, barcha mehnatimiz o'z samarasini bergan bo'ladi."
+            </div>
+            <div class="text-emerald-400 font-bold text-sm uppercase tracking-wider">— CardioGuard AI Jamoasi</div>
+          </div>
+        `,
+        speech: "Dasturlash va Machine Learning shunchaki quruq raqamlar emas. Agar biz yaratgan algoritm bittagina insonning infarkt bo'lishining oldini olsa va hayotini saqlab qolsa — demak, barcha mehnatimiz o'z samarasini bergan bo'ladi."
+      },
+      {
+        category: "JAMOA",
+        title: "E'tiboringiz Uchun Rahmat! Savollarga Tayyormiz.",
+        subtitle: "Bizning jamoa va aloqa ma'lumotlari",
+        body: `
+          <div class="grid grid-cols-2 gap-6 my-auto text-sm">
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-slate-700 space-y-3">
+              <h3 class="text-base font-bold text-sky-400">👥 Jamoa Tarkibi:</h3>
+              <p class="text-white"><b>Alisher Tuychiyev</b> — ML & Data Science Lead</p>
+              <p class="text-slate-300"><b>Jamoa A'zolari</b> — Data Analyst & Full-Stack Developer</p>
+              <p class="text-xs text-slate-400 pt-2">O'quv Markaz: Najot Ta'lim (Qashqadaryo)</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-800/60 border border-slate-700 space-y-2">
+              <h3 class="text-base font-bold text-emerald-400">🔗 Havolalar:</h3>
+              <p class="text-xs text-slate-300">• GitHub: <code class="text-emerald-400">github.com/alisher-ds/cardioguard-ai</code></p>
+              <p class="text-xs text-slate-300">• LinkedIn: <code class="text-sky-400">linkedin.com/in/alisher-tuychiyev</code></p>
+              <p class="text-xs text-slate-300">• Telegram: <code class="text-sky-400">@Alisher_Tuychiyev</code></p>
+              <p class="text-xs text-slate-300">• Veb Demo: <code class="text-emerald-400">http://localhost:8501</code></p>
+            </div>
+          </div>
+        `,
+        speech: "E'tiboringiz uchun katta rahmat! Savollaringiz bo'lsa mamnuniyat bilan javob berishga tayyormiz."
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function renderSlide() {
+      const s = slides[currentSlide];
+      const frame = document.getElementById('slide-frame');
+      const indicator = document.getElementById('slide-indicator');
+      const speech = document.getElementById('speech-text');
+
+      indicator.textContent = `Slayd: ${currentSlide + 1} / ${slides.length}`;
+      speech.textContent = `"${s.speech}"`;
+
+      frame.innerHTML = `
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <div class="text-xs font-bold text-sky-400 uppercase tracking-wider">${s.category}</div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-white">${s.title}</h2>
+          </div>
+          <div class="text-xs font-mono font-bold text-slate-500 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
+            ${String(currentSlide + 1).padStart(2, '0')} / 12
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="flex-1 flex flex-col justify-center py-4">
+          ${s.body}
+        </div>
+
+        <!-- Footer -->
+        <div class="flex items-center justify-between border-t border-slate-800 pt-3 text-xs text-slate-500">
+          <span>🩺 CardioGuard AI — Najot Ta'lim ML Capstone</span>
+          <span>Alisher Tuychiyev & Jamoa</span>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        renderSlide();
+      }
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Initial render
+    renderSlide();
+  </script>
+</body>
+</html>

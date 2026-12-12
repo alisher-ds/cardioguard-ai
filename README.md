@@ -1,4 +1,4 @@
-# 🩺 CardioGuard AI: Early Cardiovascular Disease Risk Prediction & Clinical Decision Support
+#  CardioGuard AI: Early Cardiovascular Disease Risk Prediction & Clinical Decision Support
 
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org)

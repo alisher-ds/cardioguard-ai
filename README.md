@@ -12,7 +12,7 @@ Developed as a Capstone Machine Learning Project at **Najot Ta'lim**.
 
 ---
 
-## 🌟 Key Project Highlights
+##  Key Project Highlights
 
 * **Real-World Impact:** Addresses global #1 cause of mortality (17.9M annual deaths globally, >60% of deaths in Uzbekistan).
 * **Robust Data Cleaning Pipeline:** Engineered on realistic raw clinical data containing extreme blood pressure anomalies, outliers, duplicate records, and missing values.
@@ -23,7 +23,7 @@ Developed as a Capstone Machine Learning Project at **Najot Ta'lim**.
 
 ---
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```
 cardioguard_ml/
@@ -63,7 +63,7 @@ cardioguard_ml/
 
 ---
 
-## 📊 Model Benchmark Results (5-Fold Stratified CV on 47,824 Train Samples)
+##  Model Benchmark Results (5-Fold Stratified CV on 47,824 Train Samples)
 
 | Model | Accuracy | Precision | Recall (Sensitivity) | F1-Score | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -76,7 +76,7 @@ cardioguard_ml/
 
 ---
 
-## ⚡ Quick Start
+##  Quick Start
 
 ### 1. Run the Interactive Web Application
 ```bash
@@ -98,5 +98,5 @@ python src/train_and_evaluate.py
 
 ---
 
-## 👥 Authors & Team
-* **Alisher Tuychiyev** — Machine Learning & Data Science Engineer ([GitHub](https://github.com/alisher-ds) / [LinkedIn](https://www.linkedin.com/in/alisher-tuychiyev-9aa570349))
+##  Authors & Team
+* **Alisher Tuychiyev** — Machine Learning & Data Science Engineer ([GitHub](https://github.com/alisher-ds) / [LinkedIn](https://www.linkedin.com/in/alishertuychiyev))
